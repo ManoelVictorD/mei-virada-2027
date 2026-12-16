@@ -1,0 +1,37 @@
+# Trava do canário A49 — falha se a URL https do canary token não constar
+# no README e no THREAT-MODEL (verificação por leitura dos arquivos, nunca
+# acessando a URL do canário). Ressalva registrada e nomeada também passa
+# nesta trava, mas continua sendo ressalva — não é nascimento completo.
+name: Canary trava (A49)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary-trava:
+    name: Canário A49 presente (README + THREAT-MODEL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Conferir canário no README e no THREAT-MODEL (sem acessar a URL)
+        run: |
+          for arquivo in README.md THREAT-MODEL.md; do
+            if grep -Eq 'https://[a-z0-9.-]*canary[a-z0-9./_-]*' "$arquivo"; then
+              echo "A49 OK: URL https do canário consta em $arquivo (não acessada)."
+            elif grep -q 'PENDENTE (ressalva registrada' "$arquivo"; then
+              echo "A49 RESSALVA: $arquivo registra pendência nomeada do canário."
+            else
+              echo "ERRO A49: $arquivo sem URL https do canário e sem ressalva registrada."
+              exit 1
+            fi
+          done

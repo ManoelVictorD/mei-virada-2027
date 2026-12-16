@@ -1,0 +1,22 @@
+# Dependências e build
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+*.tsbuildinfo
+
+# Dados locais do MEI — NUNCA entram no repo (receita e DAS
+# vivem só na máquina do MEI; é dado financeiro).
+mei-virada-2027-estado.json
+mei-virada-2027-data/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

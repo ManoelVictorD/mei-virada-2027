@@ -1,0 +1,8 @@
+# Workflows, configuração de segurança e config de agente/IDE exigem
+# revisão do mantenedor (A34/A70 — config de agente é código executável).
+.github/workflows/ @ManoelVictorD
+.gitleaks.toml @ManoelVictorD
+.claude/ @ManoelVictorD
+.gemini/ @ManoelVictorD
+.cursor/ @ManoelVictorD
+.vscode/ @ManoelVictorD
