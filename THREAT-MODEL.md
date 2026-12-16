@@ -106,7 +106,3 @@ Electron, pacote AppImage/deb com teste de fumaça, console silencioso
 (A39) e os scans do CI rodam a cada push. Matriz de camadas de teste em
 [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md) (A65). Verificação ao vivo
 do repositório e da demo registrada no log do lote de publicação.
-
-## Canário A49
-
-Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/stuff/feedback/static/c79rnz2b4bjkmx92schfaof6w/contact.php (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).

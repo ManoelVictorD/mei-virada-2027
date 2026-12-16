@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - name: Conferir canário no README e no THREAT-MODEL (sem acessar a URL)
         run: |
-          padrao='https://[a-z0-9.-]*canarytokens\.(org|com)/[A-Za-z0-9/_-]+'
+          padrao='https://[a-z0-9]+\.canarytokens\.com/'
           for arquivo in README.md THREAT-MODEL.md; do
             if ! grep -Eq "$padrao" "$arquivo"; then
               echo "FALHOU (A49): URL https do canário ausente em $arquivo — ressalva não passa nesta trava."

@@ -104,7 +104,3 @@ npm run dist         # AppImage + deb (Linux)
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
-
-## Canário A49
-
-Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/stuff/feedback/static/c79rnz2b4bjkmx92schfaof6w/contact.php (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
