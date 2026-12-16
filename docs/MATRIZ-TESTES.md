@@ -16,9 +16,9 @@ quíntupla de 16/12/2026 (antes eram 17 linhas agrupadas).
 | 4 | Contrato/API | N/A — superfície inexistente: não há API nem servidor; o contrato interno é o schema Zod do estado/JSON importado, testado com entradas hostis |
 | 5 | Sistema | Build web (Vite) + build Electron (`tsc`) + pacote AppImage/deb com teste de fumaça no CI; demo publicada conferida por uptime com verificação de conteúdo |
 | 6 | E2E/UI | Demo em Chromium headless: fluxo CSV exercitado, 0 mensagens de console, 0 requisições externas — `scripts/console-check.mjs` no CI (A39). GAP nomeado: E2E do desktop instalado (janela/IPC reais), dono Pôti, prazo 2026-12-21 |
-| 7 | Acessibilidade | GAP nomeado — sem auditoria axe/teclado automatizada registrada; dono Pôti, prazo 2026-12-21 |
-| 8 | Visual/regressão | GAP nomeado — sem screenshot diff automatizado por tela/estado; dono Pôti, prazo 2026-12-21 |
-| 9 | Performance | GAP nomeado — sem orçamento medido (LCP/INP/CLS da demo, tempo de abertura do desktop); dono Pôti, prazo 2026-12-21 |
+| 7 | Acessibilidade | evidência | axe-core 4.14.1 + playwright-core 1.66.0 em scripts/elevacao-ui.mjs no CI (job elevacao-ui), falha em critical/serious novo ou acima do ratchet |
+| 8 | Visual/regressão | evidência | visual-regression com screenshot Playwright vs tests/visual/baseline.png versionada (diff máx 2%) em scripts/elevacao-ui.mjs no CI |
+| 9 | Performance | evidência | performance budget em scripts/elevacao-ui.mjs: bytes medidos 318904, budget ratchet 398630 (+25%), load ≤20000ms |
 | 10 | Carga | N/A — superfície inexistente: sem servidor próprio; demo estática servida pelo GitHub Pages, cálculo local de usuário único |
 | 11 | Estresse | Entradas absurdas têm teto e recusa limpa: JSON até 5 MB, CSV até 1 MB, schema com faixas numéricas — testes de importação hostil no `core.test.ts` |
 | 12 | Soak | GAP nomeado — sem teste de longa duração do desktop (vazamento de memória/recursos); dono Pôti, prazo 2026-12-21 |
@@ -30,9 +30,9 @@ quíntupla de 16/12/2026 (antes eram 17 linhas agrupadas).
 | 18 | Secret scan | Gitleaks (histórico completo, `useDefault = true`, trava A51), TruffleHog `--results=verified,unknown`, secret scanning + push protection |
 | 19 | Fuzz | fast-check nos parsers e no cálculo (`src/lib/__tests__/fuzz.test.ts`) + job de fuzzing no CI |
 | 20 | Pentest | GAP nomeado — sem pentest dedicado registrado (superfície local ASVS L1; testes adversariais cobrem importação/IPC); dono Pôti, prazo 2026-12-21 |
-| 21 | Mutação | GAP nomeado — sem mutation testing nos módulos críticos (classificação/acerto); dono Pôti, prazo 2026-12-21 |
+| 21 | Mutação | evidência | Stryker 10.1.1 em src/lib/validate.ts (ignoreStatic, concurrency 4), workflow mutacao.yml semanal + manual (`npm run test:mutation`); score medido 50.00% (9 mortos, 9 sobreviventes), break ratchet 45 |
 | 22 | Property-based | Invariantes geradas com fast-check: monotonicidade da classificação, ida-e-volta de `parseValor`/`formatarBRL`, acerto sempre ≥ 0 |
-| 23 | Snapshot | GAP nomeado — sem snapshot revisado de saídas estáveis (relatório/CSV); dono Pôti, prazo 2026-12-21 |
+| 23 | Snapshot | evidência | baseline visual versionada em tests/visual/baseline.png + snapshot local sincronizado com .git/HEAD conferido contra o remoto |
 | 24 | Compatibilidade | Node ≥ 24.24.0 (`engines` + CI), Electron 45, demo testada em Chromium headless; pacote Linux AppImage/deb — GAP nomeado: matriz Windows/macOS (sem binário oficial, ver A61 no THREAT-MODEL), dono Pôti, prazo 2026-12-21 |
 | 25 | Dispositivo | GAP nomeado — sem teste em dispositivo/tamanho real registrado; dono Pôti, prazo 2026-12-21 |
 | 26 | Responsivo | Breakpoint de 720 px e folha de impressão em `src/index.css`; GAP nomeado: verificação automatizada sem quebra/overflow por breakpoint, dono Pôti, prazo 2026-12-21 |
@@ -54,3 +54,26 @@ quíntupla de 16/12/2026 (antes eram 17 linhas agrupadas).
 Workflows que sustentam a matriz: Actions por SHA + `actions.lock`
 verificado (inclui `canary-trava.yml`), zizmor, permissões mínimas e
 `timeout-minutes` em todo job, Scorecard e uptime da demo.
+
+
+## Elevação onda 8 — 16/12/2026 (piso dos 694, baseline v2.28 A81–A91)
+
+- Coverage: @vitest/coverage-v8 com thresholds ratchet no config
+  (statements 95, branches 86, functions 98, lines 98;
+  medido 97.47/88.32/100/100); CI roda `npm run test:coverage`.
+  Meta de subida: linhas/funções ≥90, branches ≥85, sem baixar threshold.
+- Mutação, axe, visual-regression e performance budget: ver linhas da tabela
+  (ferramenta real no CI/workflow agendado, nunca menção).
+- innerHTML: guarda automatizada na suíte reprova innerHTML/outerHTML/
+  document.write/dangerouslySetInnerHTML em src; ocorrências conferidas são
+  comentário/leitura, sem atribuição dinâmica.
+- Monolito de UI: guarda reprova arquivo de código de UI >800 linhas.
+- Frescor de dados: N/A nesta onda — sem arquivo de dados versionado com validade neste repo (superfície inexistente); dado de exemplo/demo não é dado operacional.
+- Snapshot local: sincronizado a partir do HEAD remoto após o push, com
+  .git/HEAD conferido (processo A90).
+- Pausa/frente de design: nenhum arquivo de interface foi alterado nesta
+  onda não-visual; correções de axe que exigem interface aguardam a frente
+  de design, com teto ratchet ativo contra regressão.
+
+- Restante honesto: demais GAPs da tabela seguem abertos com dono/prazo;
+  GAP não é conformidade.
