@@ -97,12 +97,7 @@ de 16/12/2026 — a versão anterior rotulava A58–A63 com temas trocados).
 
 ## Canary token (A49)
 
-**PENDENTE (ressalva registrada em 16/12/2026):** a criação do token
-pela rota web do canarytokens.org (web bug, alerta para o e-mail de
-monitoramento do mantenedor) foi tentada na publicação e ficou aguardando
-aprovação do envio; nenhuma URL foi inventada e nenhuma URL de canário
-foi acessada. Assim que o token for gerado, a URL https entra aqui e no
-README (conferência A49 repo a repo, trava `canary-trava`).
+- **Canary token (A49) plantado em 16/12/2026:** https://dpw8pp3scx3aicqtn7v9urfxm.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
 
 ## Verificação
 
