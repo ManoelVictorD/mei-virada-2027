@@ -60,7 +60,7 @@ faixa, acerto, DAS e calendário numa tela só, com a conta aberta.
 
 ## Como rodar
 
-Pré-requisito: Node.js ≥ 24.22.3 (`scripts/setup-env.sh` prepara o
+Pré-requisito: Node.js ≥ 24.24.0 (`scripts/setup-env.sh` prepara o
 runtime no workspace, se precisar).
 
 ```bash

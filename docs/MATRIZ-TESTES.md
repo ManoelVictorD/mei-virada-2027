@@ -1,25 +1,56 @@
 # Matriz de testes (A65) — MEI Virada 2027
 
-Camadas aplicáveis a um desktop local/offline (Electron + React) com
-demo web estática. Cada camada tem teste/evidência ou N/A justificado
-por superfície inexistente — nunca por improbabilidade.
+As 40 camadas da matriz canônica, cada uma com teste/evidência, N/A
+justificado por superfície inexistente (nunca por improbabilidade,
+custo ou conveniência) ou GAP nomeado com dono e prazo. GAP nomeado
+não é conformidade. Superfície: desktop local/offline (Electron +
+React) com demo web estática do mesmo código; sem servidor, conta,
+API, banco nem rede no app. Enumeração completada na auditoria
+quíntupla de 16/12/2026 (antes eram 17 linhas agrupadas).
 
-| Camada | Cobertura | Evidência |
+| # | Camada | Teste / evidência / N/A / GAP |
 |---|---|---|
-| Unidade (núcleo puro) | Faixas nas fronteiras ao centavo, proporcional, acerto, DAS 2027 por atividade, 2º empregado, calendário, CSV, relatório, datas e dinheiro | `src/lib/__tests__/core.test.ts` (Vitest) |
-| Componente/UI | Abertura com a dor e a faixa do exemplo, importação CSV mudando a faixa, checklist, relatório | `src/components/__tests__/App.test.tsx` (Testing Library) |
-| Propriedade/fuzz | Monotonicidade da classificação, ida-e-volta de `parseValor`/`formatarBRL`, acerto sempre ≥ 0 | fast-check no `core.test.ts` + job de fuzzing no CI |
-| Validação de entrada | Schema Zod do estado, JSON/CSV hostis recusados | testes de `validate.ts` no `core.test.ts` |
-| Lint + tipos | ESLint (incl. react-hooks) e `tsc` estrito | CI `lint + testes + build` |
-| Build | Vite (web) + `tsc` do Electron + pacote AppImage/deb com teste de fumaça | CI (job de pacote) |
-| Console silencioso (A39) | Demo aberta em Chromium headless: 0 mensagens, 0 requisições externas, fluxo CSV exercitado | `scripts/console-check.mjs` no CI |
-| Segurança estática | CodeQL (security-extended), Semgrep, Trivy (arquivos + lockfiles) | workflows do CI |
-| Segredos | Gitleaks (histórico completo, `useDefault = true`), TruffleHog `--results=verified,unknown`, secret scanning + push protection | CI + settings do repo |
-| Dependências | Auditoria npm, Socket.dev, Dependabot com cooldown 7d/30d major, SBOM CycloneDX | CI + `.github/dependabot.yml` |
-| Workflows | Actions por SHA + `actions.lock` verificado, zizmor, permissões mínimas, `timeout-minutes` em todo job | CI |
-| Canário (A49) | Trava confere URL https do canário ou ressalva registrada em README + THREAT-MODEL (sem acessar a URL) | `canary-trava.yml` |
-| Demo publicada | ZAP baseline, Scorecard, uptime com verificação de conteúdo | workflows `zap.yml`, `scorecard.yml`, `uptime.yml` |
-| E2E desktop instalado | N/A parcial: sem instalador assinado multiplataforma; o pacote Linux é exercitado pelo teste de fumaça do AppImage no CI | job de pacote |
-| API/servidor/banco | N/A — superfície inexistente: não há servidor, API nem banco; estado é JSON local validado | THREAT-MODEL |
-| Firmware/HIL/IoT | N/A — superfície inexistente: nenhum hardware envolvido | — |
-| Regressão | Trava canary (A49), trava A51 do Gitleaks, console silencioso (A39) e flags do TruffleHog conferidas no CI | workflows |
+| 1 | Unidade | Faixas nas fronteiras ao centavo (R$ 97.200,00 × R$ 97.200,01), proporcional, acerto, DAS 2027 por atividade, 2º empregado, calendário, CSV, relatório, datas e dinheiro — `src/lib/__tests__/core.test.ts` (Vitest) |
+| 2 | Componente | Abertura com a dor e a faixa do exemplo, importação CSV mudando a faixa, checklist, relatório — `src/components/__tests__/App.test.tsx` (Testing Library) |
+| 3 | Integração | Núcleo + validação Zod + importação/exportação exercitados juntos nos testes de componente e do núcleo; IPC Electron (carregar/salvar/info) revalida no main — GAP nomeado: teste automatizado do IPC real do Electron, dono Pôti, prazo 2026-12-21 |
+| 4 | Contrato/API | N/A — superfície inexistente: não há API nem servidor; o contrato interno é o schema Zod do estado/JSON importado, testado com entradas hostis |
+| 5 | Sistema | Build web (Vite) + build Electron (`tsc`) + pacote AppImage/deb com teste de fumaça no CI; demo publicada conferida por uptime com verificação de conteúdo |
+| 6 | E2E/UI | Demo em Chromium headless: fluxo CSV exercitado, 0 mensagens de console, 0 requisições externas — `scripts/console-check.mjs` no CI (A39). GAP nomeado: E2E do desktop instalado (janela/IPC reais), dono Pôti, prazo 2026-12-21 |
+| 7 | Acessibilidade | GAP nomeado — sem auditoria axe/teclado automatizada registrada; dono Pôti, prazo 2026-12-21 |
+| 8 | Visual/regressão | GAP nomeado — sem screenshot diff automatizado por tela/estado; dono Pôti, prazo 2026-12-21 |
+| 9 | Performance | GAP nomeado — sem orçamento medido (LCP/INP/CLS da demo, tempo de abertura do desktop); dono Pôti, prazo 2026-12-21 |
+| 10 | Carga | N/A — superfície inexistente: sem servidor próprio; demo estática servida pelo GitHub Pages, cálculo local de usuário único |
+| 11 | Estresse | Entradas absurdas têm teto e recusa limpa: JSON até 5 MB, CSV até 1 MB, schema com faixas numéricas — testes de importação hostil no `core.test.ts` |
+| 12 | Soak | GAP nomeado — sem teste de longa duração do desktop (vazamento de memória/recursos); dono Pôti, prazo 2026-12-21 |
+| 13 | Spike | N/A — superfície inexistente: sem servidor para receber pico; hospedagem estática do Pages absorve a demo |
+| 14 | Segurança SAST | CodeQL (security-extended), Semgrep e Trivy (arquivos + lockfiles) bloqueantes no CI; ESLint com react-hooks e `tsc` estrito |
+| 15 | Segurança DAST | ZAP baseline contra a demo publicada (`zap.yml`), com gate em alerta HIGH |
+| 16 | Segurança IAST | N/A — superfície inexistente: sem servidor/runtime instrumentável; app local sem rede |
+| 17 | SCA | Auditoria npm, Socket.dev, Dependabot com cooldown 7d/30d major, SBOM CycloneDX, `package-lock.json` travando transitivas |
+| 18 | Secret scan | Gitleaks (histórico completo, `useDefault = true`, trava A51), TruffleHog `--results=verified,unknown`, secret scanning + push protection |
+| 19 | Fuzz | fast-check nos parsers e no cálculo (`src/lib/__tests__/fuzz.test.ts`) + job de fuzzing no CI |
+| 20 | Pentest | GAP nomeado — sem pentest dedicado registrado (superfície local ASVS L1; testes adversariais cobrem importação/IPC); dono Pôti, prazo 2026-12-21 |
+| 21 | Mutação | GAP nomeado — sem mutation testing nos módulos críticos (classificação/acerto); dono Pôti, prazo 2026-12-21 |
+| 22 | Property-based | Invariantes geradas com fast-check: monotonicidade da classificação, ida-e-volta de `parseValor`/`formatarBRL`, acerto sempre ≥ 0 |
+| 23 | Snapshot | GAP nomeado — sem snapshot revisado de saídas estáveis (relatório/CSV); dono Pôti, prazo 2026-12-21 |
+| 24 | Compatibilidade | Node ≥ 24.24.0 (`engines` + CI), Electron 45, demo testada em Chromium headless; pacote Linux AppImage/deb — GAP nomeado: matriz Windows/macOS (sem binário oficial, ver A61 no THREAT-MODEL), dono Pôti, prazo 2026-12-21 |
+| 25 | Dispositivo | GAP nomeado — sem teste em dispositivo/tamanho real registrado; dono Pôti, prazo 2026-12-21 |
+| 26 | Responsivo | Breakpoint de 720 px e folha de impressão em `src/index.css`; GAP nomeado: verificação automatizada sem quebra/overflow por breakpoint, dono Pôti, prazo 2026-12-21 |
+| 27 | Offline/PWA | Desktop é offline por desenho (CSP `connect-src 'none'`, estado local, zero requisições provado no console-check); demo não é PWA instalável — N/A para cache/sincronização, não há o que sincronizar |
+| 28 | Migração/dados | Estado em JSON validado por schema Zod na leitura (main e renderer); campo/versão incompatível é recusado sem corromper o arquivo — GAP nomeado: teste de migração entre versões do schema com rollback, dono Pôti, prazo 2026-12-21 |
+| 29 | Contrato de dados | Schema fechado do estado e dos CSV/JSON importados, com limites e faixas, testado com entradas hostis; exportação CSV neutraliza injeção de fórmula |
+| 30 | Backup/restore | Exportar/importar JSON e CSV é o backup do usuário; restore = reimportar (round-trip testado). GAP nomeado: restore drill datado registrado, dono Pôti, prazo 2026-12-21 |
+| 31 | Caos/resiliência | Sem rede o app segue íntegro (offline por desenho); arquivo de estado corrompido/ausente degrada para estado inicial sem crash (leitura defensiva no main) |
+| 32 | Observabilidade | Uptime da demo com verificação de conteúdo, canário A49 com trava estrita, secret scanning e Dependabot alerts; sem telemetria nem PII em log (por desenho) |
+| 33 | Aceitação/UAT | Critérios da dor verificados nos testes: faixa correta nas fronteiras, acerto de 2026, DAS 2027 e calendário com fonte/data |
+| 34 | Regressão | Suíte completa a cada push/PR no CI bloqueante; travas canary (A49), A51 do Gitleaks e console silencioso (A39) como regressão de segurança; achado corrigido vira teste (A69) |
+| 35 | Smoke/sanidade | Teste de fumaça do pacote AppImage no CI + uptime pós-deploy da demo + console-check a cada push |
+| 36 | Exploratório | GAP nomeado — sem sessão charter registrada; dono Pôti, prazo 2026-12-21 |
+| 37 | i18n | pt-BR integral: moeda, datas e linguagem fiscal brasileira; sem outro idioma no escopo (produto é a regra do MEI brasileiro) |
+| 38 | Usabilidade | GAP nomeado — sem teste de tarefa com usuário real registrado; dono Pôti, prazo 2026-12-21 |
+| 39 | Conformidade LGPD | Minimização por desenho: sem CPF/CNPJ, dado financeiro só local, exportação explícita, sem cookies/analytics/terceiros (THREAT-MODEL A57/A63) |
+| 40 | Firmware/HIL | N/A — superfície inexistente: nenhum firmware nem hardware envolvido |
+
+Workflows que sustentam a matriz: Actions por SHA + `actions.lock`
+verificado (inclui `canary-trava.yml`), zizmor, permissões mínimas e
+`timeout-minutes` em todo job, Scorecard e uptime da demo.

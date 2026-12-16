@@ -21,35 +21,79 @@ efeito fiscal). Não há servidor, conta, segredo nem dado de terceiros.
 
 ## A57–A64 — cobertura por catálogo e superfícies
 
-- **A57 (catálogo de ameaças):** superfície = desktop local + demo web
-  estática. Ameaças do catálogo aplicáveis: XSS, injeção via arquivo
-  importado, cadeia de suprimentos, vazamento de dado local e erro de
-  cálculo com impacto fiscal — tratadas acima. Sem servidor, sem
-  autenticação e sem multiusuário: classes de ameaça de rede/servidor
-  são N/A por superfície inexistente, não por improbabilidade.
-- **A58 (entrada hostil):** todo CSV/JSON é tratado como hostil —
-  limites de tamanho, schema fechado, faixas numéricas e fuzz nos
-  testes (`importarJSON`, `importarCSVReceitas`, `parseValor`).
-- **A59 (integridade do cálculo):** dinheiro em centavos inteiros,
-  fronteiras das três faixas testadas ao centavo, proporcional por
-  meses de atividade testado, estimativas rotuladas com alíquota
-  editável e fonte/data — nunca apresentadas como valor oficial.
-- **A60 (privacidade/LGPD):** minimização por desenho — apelido basta,
-  sem CPF/CNPJ; dado financeiro só local; exportação é ação explícita
-  do usuário; sem cookies, sem analytics, sem terceiros.
-- **A61 (Electron):** `contextIsolation` + `sandbox` +
-  `nodeIntegration: false`, preload mínimo via `contextBridge`,
-  validação no main (D2), CSP também por header de sessão.
-- **A62 (CI/CD):** permissões mínimas por workflow, `timeout-minutes`
-  em todo job, Actions por SHA com lock (inclui a entrada `workflows:`
-  da trava do canário e `dependencies:` do checkout), zizmor auditando
-  os workflows, branch protection sem PR exigido, sem force-push e com
-  os checks obrigatórios.
-- **A63 (detecção):** canário A49 (abaixo), secret scanning, Dependabot
-  alerts + security updates, uptime da demo e ZAP baseline no CI.
-- **A64 (resposta):** procedimento em
-  [docs/INCIDENT-RESPONSE.md](docs/INCIDENT-RESPONSE.md); canário A49
-  como tripwire de leitura indevida do repositório.
+Mapeamento conforme a baseline v2.24 (reescrito na auditoria quíntupla
+de 16/12/2026 — a versão anterior rotulava A58–A63 com temas trocados).
+
+- **A57 (cobertura por catálogo autoritativo):** superfície = desktop
+  local/offline (Electron) + demo web estática, sem servidor, conta ou
+  multiusuário. Ameaças do catálogo aplicáveis: XSS, injeção via
+  arquivo importado (CSV/JSON hostil: tetos de tamanho, schema Zod,
+  faixas numéricas, fuzz), cadeia de suprimentos, vazamento de dado
+  local e erro de cálculo com impacto fiscal (dinheiro em centavos
+  inteiros, fronteiras das três faixas testadas ao centavo,
+  proporcional por meses de atividade, estimativas rotuladas com
+  alíquota editável e fonte/data — nunca valor oficial). LGPD por
+  desenho: minimização (apelido basta, sem CPF/CNPJ), dado financeiro
+  só local, exportação é ação explícita do usuário, sem cookies,
+  analytics ou terceiros. Classes de rede/servidor são N/A por
+  superfície inexistente, não por improbabilidade. Cobertura é
+  declarada por catálogo, nunca absoluta.
+- **A58 (ASVS por nível de risco):** L1 aplicável (aplicativo local
+  sem login nem dado de terceiros; não é pagamento nem saúde, logo
+  L2/L3 N/A por superfície). Controles L1 presentes: validação de
+  entrada em toda fronteira (renderer e main), codificação de saída
+  (React, sem `dangerouslySetInnerHTML`), CSP `default-src 'none'` /
+  `connect-src 'none'`, sem segredo no cliente.
+- **A59 (LLM/agente/MCP):** N/A — superfície inexistente: o produto
+  não tem IA, agente nem MCP, não lê conteúdo para um modelo e não
+  executa instrução vinda de arquivo importado (importação é dado
+  validado por schema, nunca comando).
+- **A60 (KEV ∩ inventário diário):** inventário = `package-lock.json`
+  + SBOM CycloneDX gerado no CI; Dependabot com cooldown, auditoria
+  npm, Socket e Scorecard vigiam o inventário, e o cruzamento com o
+  feed CISA KEV roda na auditoria diária do programa (match = correção
+  imediata). Sem evidência de match aberto neste repo na auditoria de
+  16/12/2026.
+- **A61 (SLSA/proveniência de release):** GAP nomeado — não há release
+  pública nem binário oficial distribuído (`publish: null` no
+  `package.json`; AppImage/deb só são gerados localmente pelo próprio
+  usuário, a partir do fonte, com `npm run dist`), logo não há
+  artefato para assinar hoje. Antes de qualquer distribuição oficial
+  de binário: build hospedado com provenance/attestation verificável,
+  SBOM anexado, checksum SHA-256 publicado e atualização assinada —
+  dono Pôti, prazo 2026-12-21 para o mecanismo de proveniência/checksum
+  estar pronto e testado; distribuição sem isso é proibida.
+- **A62 (superfícies cloud/K8s/IoT/mobile/desktop):** desktop é a
+  superfície existente: `contextIsolation` + `sandbox` +
+  `nodeIntegration: false` + `webSecurity`, preload mínimo via
+  `contextBridge`, revalidação Zod no main (D2), escrita atômica 0600,
+  `will-navigate`/`window.open` negados (exceto o repositório do
+  projeto no navegador do sistema), CSP também por header de sessão.
+  Atualização assinada: GAP nomeado em A61 (sem binário oficial, sem
+  canal de update; o usuário atualiza recompilando do fonte ou
+  recarregando a demo). Cloud/K8s/IoT/mobile: N/A por superfície
+  inexistente. CI/CD que sustenta a superfície: permissões mínimas
+  por workflow, `timeout-minutes` em todo job, Actions por SHA com
+  `actions.lock` (inclui `workflows:` da trava do canário e
+  `dependencies:` do checkout), zizmor, branch protection sem
+  force-push e com checks obrigatórios.
+- **A63 (humano: social/insider/físico):** sem equipe, pagamento ou
+  mudança sensível operada por terceiros — dupla aprovação/callback
+  N/A por superfície. O risco humano real é o aparelho do próprio MEI:
+  estado financeiro em texto claro na pasta de dados do usuário
+  (0600), sem cifra em repouso além da do sistema operacional —
+  declarado, com exportação explícita para backup. Engenharia social
+  fiscal (número falso se passando por contador/Receita) é mitigada
+  no conteúdo: parâmetros com fonte/data e aviso de confirmar com o
+  contador antes de decidir.
+- **A64 (detecção/resposta exercitada):** detecção: canário A49
+  (abaixo, trava estrita no CI), secret scanning + push protection,
+  Gitleaks/TruffleHog, Dependabot alerts + security updates, uptime
+  da demo e ZAP baseline no CI. Resposta: procedimento em
+  [docs/INCIDENT-RESPONSE.md](docs/INCIDENT-RESPONSE.md); restore do
+  estado = reimportar o JSON exportado (round-trip testado). GAP
+  nomeado: tabletop/restore drill datado ainda não registrado —
+  dono Pôti, prazo 2026-12-21.
 
 ## Canary token (A49)
 
