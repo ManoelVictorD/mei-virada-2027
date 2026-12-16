@@ -131,3 +131,11 @@ button:not(.botao) {
   .acoes, button { display: none; }
   section { border: 0; }
 }
+
+/* Personalidade onda 3 (16/12/2026): virada do MEI — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#065f4622 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:14px}
+button,.botao{border-radius:14px}
+header{border-bottom:4px solid #065f46}
+table{display:block;max-width:100%;overflow-x:auto}
