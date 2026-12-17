@@ -87,7 +87,8 @@
     "typecheck": "tsc -b --noEmit",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
-    "test:ui-elevacao": "node scripts/elevacao-ui.mjs"
+    "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
+    "test:visual-qa": "node scripts/visual-qa.mjs"
   },
   "version": "1.0.0"
 }
