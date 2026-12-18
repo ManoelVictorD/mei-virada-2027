@@ -1,5 +1,10 @@
 # Changelog — MEI Virada 2027
 
+## [Não publicado]
+
+### Adicionado
+- Elevações ESP-01–21 aplicadas (especialistas 2026-12-18): documentação de produto/arquitetura/privacidade/SLO/rollback, release fechada com SBOM e atestação, acessibilidade de teclado, lint/format reais e dependências vigiadas.
+
 ## 1.0.0 — 2026-12-16
 
 - Nascimento do projeto (lote GitHub de 16/12/2026, ideia aprovada pelo

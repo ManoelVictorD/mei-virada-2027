@@ -88,7 +88,9 @@
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
-    "test:visual-qa": "node scripts/visual-qa.mjs"
+    "test:visual-qa": "node scripts/visual-qa.mjs",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "version": "1.0.0"
 }

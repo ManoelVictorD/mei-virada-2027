@@ -104,3 +104,13 @@ npm run dist         # AppImage + deb (Linux)
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm start
+npm run dev
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
