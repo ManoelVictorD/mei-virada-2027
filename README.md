@@ -13,6 +13,10 @@ a receita do seu negócio nunca sai da máquina.
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/mei-virada-2027/
 (exemplo fictício rotulado, fica só no seu navegador)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-regression/baseline-desktop.png)
+
 ## A dor
 
 A LC 238/2026 eleva o teto do MEI para R$ 110 mil a partir de
