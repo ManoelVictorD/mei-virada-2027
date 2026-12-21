@@ -6,8 +6,9 @@ O MEI Virada 2027 classifica a sua faixa da **Resolução CGSN 198/2026**
 (retorno automático ao Simei até **R$ 97.200**; nova opção até
 **29/01/2027** para quem ficou entre R$ 97.200,01 e **R$ 110 mil**; sem
 volta acima disso), estima o **acerto de 2026**, simula o **DAS de 2027**
-com o novo piso e monta o **calendário da virada** — **100% local,
-gratuito, em pt-BR.** Nenhuma requisição de rede é feita pelo aplicativo;
+com o novo piso e monta o **calendário da virada** — **local,
+gratuito, em pt-BR.** A única requisição de rede do app empacotado é
+a checagem de atualização nas Releases do GitHub, sem dado do estado;
 a receita do seu negócio nunca sai da máquina.
 
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/mei-virada-2027/

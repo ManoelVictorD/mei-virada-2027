@@ -20,7 +20,7 @@ Identidade visual própria: roxo MEI com verde-limão do preparo, faixa de teto.
 | ESP-05 Back-end/API | N/A | contratos e validação no servidor (OWASP CheatSheetSeries) | N/A por superfície inexistente: sem API (local) |
 | ESP-06 Dados/BI | PASSA | frescor e qualidade de dados | decisão aplicada ao domínio (virada do teto do MEI 2027); evidência: fonte/data exibidas + workflow de frescor quando há dados |
 | ESP-07 Mobile | N/A | touch/offline PWA (arsenal PWA/Web) | N/A por superfície inexistente: sem app mobile |
-| ESP-08 Desktop | PASSA | empacotamento Electron | decisão aplicada ao domínio (virada do teto do MEI 2027); evidência: build desktop quando aplicável |
+| ESP-08 | Desktop | PASSA com abertos nomeados | Permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses no empacotamento e atualização por Releases do GitHub aplicados em 2026-12-21; assinatura de código e matriz Windows/macOS seguem abertos nomeados em `docs/DESKTOP.md` |
 | ESP-09 IoT/embarcado | N/A | firmware/HIL e simulador sem hardware | N/A por superfície inexistente: sem firmware |
 | ESP-10 Cloud/DevOps/SRE | PASSA | CI/CD custo zero, actions pinadas por SHA | decisão aplicada ao domínio (virada do teto do MEI 2027); evidência: workflows + actions.lock |
 | ESP-11 Segurança ofensiva | PASSA | adversarial/abuse cases (OWASP) | decisão aplicada ao domínio (virada do teto do MEI 2027); evidência: testes adversariais/fuzz no CI |
@@ -58,3 +58,19 @@ Identidade visual própria: roxo MEI com verde-limão do preparo, faixa de teto.
 | anchore/grype | artefato desktop empacotado: candidato ao CI de release | electron-builder presente; registrado |
 
 N/A por superfície inexistente nomeada: shader/3D pesado, Kubernetes (kyverno), RAG/memória de agente, mapa geoespacial, tela embarcada, SSO multi-serviço e canvas editável onde o repo não tem essa superfície (ver linha do tipo na matriz 17/12). Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) não é referência aprovada e não foi usada.
+
+## Passada ESP-08 em 2026-12-21 (frente D, especialistas ESP-08 a ESP-14)
+
+Aplicado no commit desta passada, que é o novo HEAD ao publicar:
+permissão de plataforma negada por padrão com nenhuma permissão
+necessária nomeada; validação do remetente de todo canal IPC
+(quadro principal, URL própria exata, janela principal, argumento
+por esquema) com teste automatizado chamando o canal de origem
+estranha, de quadro embutido e com argumento fora do esquema;
+fuses do Electron no empacotamento pelo electron-builder;
+atualização pelo electron-updater nas Releases do GitHub, com o
+workflow de release publicando AppImage, deb, latest-linux.yml e
+SBOM. Segue aberto nomeado, sem fingir: assinatura de código (não
+há certificado; no Linux o AppImage confere o sha512 do
+latest-linux.yml por HTTPS e o deb é manual) e alvo e matriz
+Windows/macOS no CI. Detalhe e prova em `docs/DESKTOP.md`.

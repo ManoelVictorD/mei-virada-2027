@@ -12,8 +12,9 @@ salvo pedido contrário.
 
 ## Modelo de segurança (resumo)
 
-- **Local e offline**: o aplicativo não faz nenhuma requisição de rede
-  (CSP `connect-src 'none'` na demo e no Electron). Receita, DAS e
+- **Local**: a única requisição de rede do app empacotado é a checagem
+  de atualização nas Releases do GitHub (electron-updater), sem dado
+  do estado (CSP `connect-src 'none'` no renderer). Receita, DAS e
   checklist vivem só na máquina do usuário.
 - **Sem segredos**: não há conta, senha, token, certificado nem dado de
   terceiros. Apelido basta para o negócio.
