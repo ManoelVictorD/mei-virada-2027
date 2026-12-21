@@ -6,8 +6,8 @@ import { app, BrowserWindow, crashReporter, ipcMain, session, shell } from 'elec
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { autoUpdater } from 'electron-updater';
+import { instalarProtocoloApp, registrarEsquemaApp, URL_APP } from './protocolo';
 import {
   canalProtegido, esquemaDeUmArgumento, esquemaSemArgumentos,
   permissaoConcedida, urlSemFragmento,
@@ -32,7 +32,7 @@ const PERMISSOES_NECESSARIAS: readonly string[] = [];
 let janelaPrincipal: BrowserWindow | null = null;
 
 function urlPropria(): string {
-  return pathToFileURL(join(__dirname, '..', '..', 'dist', 'index.html')).href;
+  return URL_APP;
 }
 
 function senderEsperado(): unknown {
@@ -104,7 +104,7 @@ function criarJanela(): void {
     }
     return { action: 'deny' };
   });
-  void janela.loadFile(join(__dirname, '..', '..', 'dist', 'index.html'));
+  void janela.loadURL(URL_APP);
 }
 
 // Instância única (A127, ESP-08): segunda abertura foca a janela
@@ -119,7 +119,10 @@ if (!gotSingleInstanceLock) {
   });
 }
 
+registrarEsquemaApp();
+
 app.whenReady().then(() => {
+  instalarProtocoloApp();
   if (!gotSingleInstanceLock) return;
   registrarPermissoesNegadasPorPadrao();
   session.defaultSession.webRequest.onHeadersReceived((detalhes, callback) => {
