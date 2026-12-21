@@ -20,7 +20,7 @@ Identidade visual própria: roxo MEI com verde-limão do preparo, faixa de teto.
 | ESP-05 Back-end/API | N/A | contratos e validação no servidor (OWASP CheatSheetSeries) | N/A por superfície inexistente: sem API (local) |
 | ESP-06 Dados/BI | PASSA | frescor e qualidade de dados | decisão aplicada ao domínio (virada do teto do MEI 2027); evidência: fonte/data exibidas + workflow de frescor quando há dados |
 | ESP-07 Mobile | N/A | touch/offline PWA (arsenal PWA/Web) | N/A por superfície inexistente: sem app mobile |
-| ESP-08 | Desktop | PASSA com abertos nomeados | Permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses no empacotamento e atualização por Releases do GitHub aplicados em 2026-12-21; assinatura de código e matriz Windows/macOS seguem abertos nomeados em `docs/DESKTOP.md` |
+| ESP-08 | Desktop | PARCIAL | Permissão negada por padrão, IPC por remetente e esquema (A159) com teste, fuses no empacotamento e atualização por Releases do GitHub aplicados e verificados em 2026-12-21; abertos de núcleo nomeados: assinatura de código ausente nos instaladores e no updater (só sha512 do AppImage Linux por HTTPS), matriz Windows/macOS no CI inexistente, privilégio extra de `file://` ainda ligado até migrar a interface para protocolo próprio; dono: passadas ESP-08 dos especialistas; prazo de revisão e de fechamento do que não depender de certificado: 2026-12-28, com reavaliação registrada nessa data do que depender de certificado; detalhe em `docs/DESKTOP.md` |
 | ESP-09 IoT/embarcado | N/A | firmware/HIL e simulador sem hardware | N/A por superfície inexistente: sem firmware |
 | ESP-10 Cloud/DevOps/SRE | PASSA | CI/CD custo zero, actions pinadas por SHA | decisão aplicada ao domínio (virada do teto do MEI 2027); evidência: workflows + actions.lock |
 | ESP-11 Segurança ofensiva | PASSA | adversarial/abuse cases (OWASP) | decisão aplicada ao domínio (virada do teto do MEI 2027); evidência: testes adversariais/fuzz no CI |
@@ -74,3 +74,7 @@ SBOM. Segue aberto nomeado, sem fingir: assinatura de código (não
 há certificado; no Linux o AppImage confere o sha512 do
 latest-linux.yml por HTTPS e o deb é manual) e alvo e matriz
 Windows/macOS no CI. Detalhe e prova em `docs/DESKTOP.md`.
+
+## Correção de rótulo em 2026-12-21 (verificação cética independente)
+
+O veredito ESP-08 sai de "PASSA com abertos nomeados" para PARCIAL: permissão e IPC estão aplicados e verificados, mas assinatura de código, matriz Windows/macOS e o privilégio extra de `file://` são núcleo de desktop e seguem abertos nomeados na linha do ESP-08 acima, com dono (passadas ESP-08 dos especialistas) e prazo (2026-12-28). Nenhum código foi alterado nesta correção, só o rótulo honesto.
