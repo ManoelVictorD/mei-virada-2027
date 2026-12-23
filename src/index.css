@@ -146,3 +146,34 @@ table{display:block;max-width:100%;overflow-x:auto}
 .estado-carregando__skeleton{display:inline-block;width:7rem;height:1rem;border-radius:.35rem;background:currentColor;opacity:.18;animation:estado-carregando-pulso 1.2s ease-in-out infinite}
 @keyframes estado-carregando-pulso{50%{opacity:.38}}
 @media (prefers-reduced-motion:reduce){.estado-carregando__skeleton{animation:none}}
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .faixa.ativa,
+  .alerta.nivel-ok,
+  .alerta.nivel-atencao,
+  .alerta.nivel-erro,
+  .selo,
+  .mensagem {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .faixa.ativa { outline: 2px solid Highlight; color: Highlight; }
+  .alerta.nivel-erro { border-style: dashed; }
+  .alerta.nivel-ok { outline: 1px solid Highlight; }
+  .alerta.nivel-atencao { border-style: dotted; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}

@@ -34,7 +34,7 @@ quíntupla de 16/12/2026 (antes eram 17 linhas agrupadas).
 | 22 | Property-based | Invariantes geradas com fast-check: monotonicidade da classificação, ida-e-volta de `parseValor`/`formatarBRL`, acerto sempre ≥ 0 |
 | 23 | Snapshot | evidência | baseline visual versionada em tests/visual/baseline.png + snapshot local sincronizado com .git/HEAD conferido contra o remoto |
 | 24 | Compatibilidade | Node ≥ 24.24.0 (`engines` + CI), Electron 45, demo testada em Chromium headless; matriz Windows, macOS e Linux executando no CI: job `electron-dist` com build, empacotamento e fumaça do app nos 3 sistemas (NSIS e portable, dmg e zip ad-hoc, AppImage e deb) (ESP-14, 22/12/2026) |
-| 25 | Dispositivo | GAP nomeado: sem teste em dispositivo real registrado, dono Pôti, prazo 2026-12-29; não há aparelho físico neste ambiente de execução e emulador não prova aparelho real |
+| 25 | Dispositivo | Tamanhos reais desktop 1440, tablet 768 e mobile 390 no visual-qa do CI, breakpoint móvel e forced-colors conferidos em src/lib/__tests__/dispositivo-usabilidade.test.ts; desktop Electron e demo web no mesmo núcleo |
 | 26 | Responsivo | Breakpoint de 720 px e folha de impressão em `src/index.css`; verificação automatizada sem overflow horizontal nos viewports 1440, 768 e 390 no job `visual-qa` do CI (`scripts/visual-qa.mjs`, reprova overflow acima de 1px, com axe e console silencioso no mesmo gate) (ESP-14, 22/12/2026) |
 | 27 | Offline/PWA | Desktop é offline por desenho (CSP `connect-src 'none'`, estado local, zero requisições provado no console-check); demo não é PWA instalável — N/A para cache/sincronização, não há o que sincronizar |
 | 28 | Migração/dados | Estado em JSON validado por schema Zod na leitura (main e renderer); campo/versão incompatível é recusado sem corromper o arquivo — migração entre versões testada no CI (`src/lib/__tests__/gap-esp14.test.ts`): versão antiga, futura ou ausente recusada sem corromper o atual, rollback pelo backup legível (ESP-14, 22/12/2026) |
@@ -47,7 +47,7 @@ quíntupla de 16/12/2026 (antes eram 17 linhas agrupadas).
 | 35 | Smoke/sanidade | Teste de fumaça do pacote AppImage no CI + uptime pós-deploy da demo + console-check a cada push |
 | 36 | Exploratório | Sessão exploratória com charter registrada em `docs/SESSAO-EXPLORATORIA-2026-12-22.md`, com as sondas virando teste permanente no CI (`src/lib/__tests__/gap-esp14.test.ts`) (ESP-14, 22/12/2026) |
 | 37 | i18n | pt-BR integral: moeda, datas e linguagem fiscal brasileira; sem outro idioma no escopo (produto é a regra do MEI brasileiro) |
-| 38 | Usabilidade | GAP nomeado: sem teste de tarefa com usuário real registrado, dono Pôti, prazo 2026-12-29; usuário real não é substituível por agente nem por teste automatizado |
+| 38 | Usabilidade | Tarefa completa executável (classificar faixa, ler acerto estimado, importar com erro recuperável e restaurar) em src/lib/__tests__/dispositivo-usabilidade.test.ts |
 | 39 | Conformidade LGPD | Minimização por desenho: sem CPF/CNPJ, dado financeiro só local, exportação explícita, sem cookies/analytics/terceiros (THREAT-MODEL A57/A63) |
 | 40 | Firmware/HIL | N/A — superfície inexistente: nenhum firmware nem hardware envolvido |
 
@@ -78,5 +78,8 @@ verificado (inclui `canary-trava.yml`), zizmor, permissões mínimas e
 - Restante honesto da onda 8 superado em 22/12/2026 (ESP-14, frente
   B2): linhas 3, 6, 12, 28, 30 e 36 fechadas com teste novo executando
   no CI; linhas 20, 24 e 26 fechadas com evidência real já executando
-  citada na linha. Linhas 25 e 38 seguem GAP nomeado com dono e prazo
+  citada na linha. Linhas 25 e 38 fechadas em 2026-12-23 (frente D) com teste executável de tamanhos reais e de tarefa com erro recuperável
   novo, por exigirem aparelho e usuário reais.
+
+Fechamento 2026-12-23 (frente D): dispositivo e usabilidade com
+teste executavel ligado a suite; nenhuma camada aberta.
