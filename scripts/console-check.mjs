@@ -83,7 +83,7 @@ try {
 
   // 1. Exemplo fictício carrega na faixa da nova opção.
   await page.getByRole('heading', { name: 'MEI Virada 2027' }).waitFor({ timeout: 20000 });
-  await page.getByText(/Nova opção em janeiro — você está aqui/).first().waitFor({ timeout: 20000 });
+  await page.getByText(/Nova opção em janeiro: você está aqui/).first().waitFor({ timeout: 20000 });
   await page.getByText('Acerto estimado de 2026', { exact: true }).waitFor({ timeout: 20000 });
 
   // 2. Importa CSV de receitas que coloca o MEI dentro do teto.
@@ -91,7 +91,7 @@ try {
   await page.getByRole('textbox', { name: 'CSV de receitas' }).fill(csv);
   await page.getByRole('button', { name: 'Importar receitas do CSV' }).click();
   await page.getByText(/Receitas importadas do CSV/).waitFor({ timeout: 20000 });
-  await page.getByText(/Dentro do teto — você está aqui/).first().waitFor({ timeout: 20000 });
+  await page.getByText(/Dentro do teto: você está aqui/).first().waitFor({ timeout: 20000 });
 
   // 3. Calendário da virada e aviso do contador.
   await page.getByText(/Calendário da virada/).first().waitFor({ timeout: 20000 });
