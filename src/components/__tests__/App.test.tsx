@@ -11,7 +11,7 @@ describe('App — MEI Virada 2027', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'MEI Virada 2027' })).toBeTruthy();
     expect(screen.getAllByText(/três faixas/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Nova opção em janeiro — você está aqui/)).toBeTruthy();
+    expect(screen.getByText(/Nova opção em janeiro,  você está aqui/)).toBeTruthy();
     expect(screen.getAllByText(/confirme com o seu contador/).length).toBeGreaterThan(0);
   });
 
@@ -29,7 +29,7 @@ describe('App — MEI Virada 2027', () => {
     fireEvent.change(screen.getByLabelText('CSV de receitas'), { target: { value: csv } });
     fireEvent.click(screen.getByRole('button', { name: 'Importar receitas do CSV' }));
     expect(screen.getByText(/Receitas importadas do CSV/)).toBeTruthy();
-    expect(screen.getByText(/Dentro do teto — você está aqui/)).toBeTruthy();
+    expect(screen.getByText(/Dentro do teto,  você está aqui/)).toBeTruthy();
   });
 
   it('checklist da virada pode ser marcado', () => {

@@ -193,7 +193,7 @@ export default function App() {
           <h1>MEI Virada 2027</h1>
           <p className="subtitulo">
             O teto sobe para R$ 110 mil só em 01/01/2027. Quem passou de R$ 81 mil em 2026 cai numa de
-            três faixas — retorno automático até R$ 97.200, nova opção até 29/01/2027 até R$ 110 mil,
+            três faixas, retorno automático até R$ 97.200, nova opção até 29/01/2027 até R$ 110 mil,
             sem volta acima disso. Descubra a sua, estime o acerto e monte o calendário da virada.
           </p>
         </div>
@@ -206,7 +206,7 @@ export default function App() {
 
       <p className="aviso">
         Simulação educativa, 100% local e gratuita: nenhum dado sai desta máquina. Os valores são
-        estimativas com parâmetros editáveis e fonte registrada — <strong>confirme com o seu contador</strong>{' '}
+        estimativas com parâmetros editáveis e fonte registrada, <strong>confirme com o seu contador</strong>{' '}
         antes de agir. O exemplo aberto é fictício; troque pelos seus números.
       </p>
       {mensagem ? <p className="mensagem" role="status">{mensagem}</p> : null}
@@ -260,7 +260,7 @@ export default function App() {
           <div className="barra-preenchida" style={{ width: `${percentualTeto}%` }} />
         </div>
         <p>
-          Receita de 2026: <strong>{formatarBRL(resumo.receitaTotalCentavos)}</strong> — {percentualTeto}% do
+          Receita de 2026: <strong>{formatarBRL(resumo.receitaTotalCentavos)}</strong>, {percentualTeto}% do
           teto proporcional de {formatarBRL(resumo.tetoProporcionalCentavos)} ({resumo.meses} meses de
           atividade). Excesso: <strong>{formatarBRL(resumo.excessoCentavos)}</strong> (
           {formatarBps(resumo.excessoBps)} do teto).
@@ -273,7 +273,7 @@ export default function App() {
               className={`faixa nivel-${faixa.nivel}${resumo.faixa === faixa.id ? ' ativa' : ''}`}
               aria-current={resumo.faixa === faixa.id ? 'true' : undefined}
             >
-              <h3>{faixa.titulo}{resumo.faixa === faixa.id ? ' — você está aqui' : ''}</h3>
+              <h3>{faixa.titulo}{resumo.faixa === faixa.id ? ': você está aqui' : ''}</h3>
               <p className="faixa-valor">{faixa.valor}</p>
               <p>{faixa.detalhe}</p>
             </article>
@@ -305,7 +305,7 @@ export default function App() {
                 const acumulado = estado.receitasCentavos.slice(0, i + 1).reduce((s, v) => s + v, 0);
                 return (
                   <tr key={mes}>
-                    <td>{mes}{resumo.mesEstouro === i + 1 ? ' — passou do teto aqui' : ''}</td>
+                    <td>{mes}{resumo.mesEstouro === i + 1 ? ', passou do teto aqui' : ''}</td>
                     <td>
                       <input
                         defaultValue={textoValor(estado.receitasCentavos[i] ?? 0)}
@@ -350,7 +350,7 @@ export default function App() {
               atualizar({ receitasCentavos: receitas });
               setMensagem('Receitas importadas do CSV. Confira mês a mês antes de confiar na faixa.');
             } else {
-              setMensagem('CSV sem nenhuma linha válida — use o formato mês;valor, por exemplo janeiro;8.600,00.');
+              setMensagem('CSV sem nenhuma linha válida, use o formato mês;valor, por exemplo janeiro;8.600,00.');
             }
           }}
         >
@@ -404,7 +404,7 @@ export default function App() {
             'Piso de 2027 (R$)',
             estado.parametros.piso2027Centavos,
             (v) => atualizarParametros({ piso2027Centavos: v }),
-            'Projeção aguardando decreto — ajuste quando sair o valor oficial.',
+            'Projeção aguardando decreto, ajuste quando sair o valor oficial.',
           )}
           {campoValor('Teto de 2026, ano cheio (R$)', estado.parametros.teto2026Centavos, (v) =>
             atualizarParametros({ teto2026Centavos: v }),
@@ -427,7 +427,7 @@ export default function App() {
           />
           <small>
             Conferida em {formatarData(estado.parametros.fonteConferidaEm)}. LC 238/2026 e Resolução CGSN
-            198/2026 — confira os valores vigentes no Portal do Simples Nacional.
+            198/2026, confira os valores vigentes no Portal do Simples Nacional.
           </small>
         </label>
       </section>
@@ -593,7 +593,7 @@ export default function App() {
 
       <footer className="rodape">
         <p>
-          MEI Virada 2027 — desktop local e offline, gratuito, em pt-BR. Sem CPF, sem CNPJ, sem senha:
+          MEI Virada 2027, desktop local e offline, gratuito, em pt-BR. Sem CPF, sem CNPJ, sem senha:
           apelido basta e a receita nunca sai da máquina. Fontes: LC 238/2026 e Resolução CGSN 198/2026,
           registradas com data nos parâmetros. Confirme a faixa, o acerto e os prazos com o seu contador.
         </p>

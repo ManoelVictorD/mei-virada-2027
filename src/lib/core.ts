@@ -75,7 +75,7 @@ export const PARAMETROS_PADRAO: Parametros = {
   aliquotaComplementarBps: 600,
   aliquotaMeBps: 600,
   fonte:
-    'LC 238/2026 (teto de R$ 110 mil a partir de 01/01/2027) e Resolução CGSN 198/2026 (três faixas da virada); piso de 2027 projetado em R$ 1.743, aguardando decreto — confira os valores vigentes.',
+    'LC 238/2026 (teto de R$ 110 mil a partir de 01/01/2027) e Resolução CGSN 198/2026 (três faixas da virada); piso de 2027 projetado em R$ 1.743, aguardando decreto, confira os valores vigentes.',
   fonteConferidaEm: '2026-12-16',
 };
 
@@ -91,7 +91,7 @@ export const CHECKLIST_PADRAO: ItemChecklist[] = [
   {
     marco: 'opcao-simei',
     descricao:
-      'Se estiver na faixa da nova opção (acima de R$ 97.200 até R$ 110 mil), pedir a opção pelo Simei até 29/01/2027 — sem o pedido, não volta',
+      'Se estiver na faixa da nova opção (acima de R$ 97.200 até R$ 110 mil), pedir a opção pelo Simei até 29/01/2027, sem o pedido, não volta',
     responsavel: '',
     dataPlanejada: '2027-01-29',
     feito: false,
@@ -99,7 +99,7 @@ export const CHECKLIST_PADRAO: ItemChecklist[] = [
   {
     marco: 'das-jan-jun',
     descricao:
-      'Manter o DAS de janeiro a junho de 2027 em dia — é a condição para manter o perdão do INSS do acerto',
+      'Manter o DAS de janeiro a junho de 2027 em dia, é a condição para manter o perdão do INSS do acerto',
     responsavel: '',
     dataPlanejada: '2027-06-20',
     feito: false,
@@ -164,7 +164,7 @@ export function dataValida(iso: string): boolean {
 }
 
 export function formatarData(iso: string): string {
-  if (!dataValida(iso)) return '—';
+  if (!dataValida(iso)) return '-';
   const [ano, mes, dia] = iso.split('-');
   return `${dia}/${mes}/${ano}`;
 }
@@ -251,8 +251,8 @@ export function resumoVirada(estado: Estado): ResumoVirada {
     acerto = Math.round((excesso * p.aliquotaComplementarBps) / 10_000);
     explicacao =
       `Excesso de até 20%: DAS complementar estimado de ${formatarBps(p.aliquotaComplementarBps)} ` +
-      `sobre o excesso de ${formatarBRL(excesso)} (alíquota editável — o valor oficial sai no Portal do Simples Nacional).`;
-    destino = 'Retorno automático ao Simei em 2027 — sem precisar pedir opção, mantendo o DAS em dia.';
+      `sobre o excesso de ${formatarBRL(excesso)} (alíquota editável, o valor oficial sai no Portal do Simples Nacional).`;
+    destino = 'Retorno automático ao Simei em 2027, sem precisar pedir opção, mantendo o DAS em dia.';
     nivel = 'atencao';
   } else if (faixa === 'nova-opcao') {
     acerto = Math.max(0, Math.round((receita * p.aliquotaMeBps) / 10_000) - estado.dasPago2026Centavos);
@@ -261,7 +261,7 @@ export function resumoVirada(estado: Estado): ResumoVirada {
       `sobre a receita de 2026, abatido o DAS já pago de ${formatarBRL(estado.dasPago2026Centavos)} ` +
       `(alíquota editável; o cálculo oficial é do contador, anexo a anexo).`;
     destino =
-      'Desenquadrado em 2026, mas pode pedir nova opção pelo Simei até 29/01/2027 e voltar em 2027 — o pedido é obrigatório, não é automático.';
+      'Desenquadrado em 2026, mas pode pedir nova opção pelo Simei até 29/01/2027 e voltar em 2027, o pedido é obrigatório, não é automático.';
     nivel = 'erro';
   } else {
     acerto = Math.max(0, Math.round((receita * p.aliquotaMeBps) / 10_000) - estado.dasPago2026Centavos);
@@ -356,13 +356,13 @@ export function calendarioVirada(estado: Estado): MarcoCalendario[] {
     },
     {
       id: 'opcao-simei',
-      titulo: 'Nova opção pelo Simei — até 29/01/2027',
+      titulo: 'Nova opção pelo Simei, até 29/01/2027',
       data: '2027-01-29',
       detalhe:
         faixa === 'nova-opcao'
           ? 'Sua faixa exige o pedido: sem opção até 29/01/2027, você não volta ao Simei em 2027.'
           : faixa === 'automatico'
-            ? 'Sua faixa volta automaticamente — a opção de janeiro não é necessária, mas confira a situação no Portal.'
+            ? 'Sua faixa volta automaticamente, a opção de janeiro não é necessária, mas confira a situação no Portal.'
             : faixa === 'sem-volta'
               ? 'Acima do novo teto, a opção de janeiro não se aplica: segue como microempresa.'
               : 'Dentro do teto: nenhuma opção a pedir.',
@@ -373,12 +373,12 @@ export function calendarioVirada(estado: Estado): MarcoCalendario[] {
       titulo: 'DAS de janeiro a junho de 2027 em dia',
       data: '2027-06-20',
       detalhe:
-        'Pagar o DAS de jan–jun/2027 em dia é a condição para manter o perdão do INSS do acerto. Vencimento mensal no dia 20.',
+        'Pagar o DAS de jan a jun/2027 em dia é a condição para manter o perdão do INSS do acerto. Vencimento mensal no dia 20.',
       aplicavel: faixa !== 'dentro-do-teto',
     },
     {
       id: 'dasn-2026',
-      titulo: 'DASN-Simei de 2026 — até 31/05/2027',
+      titulo: 'DASN-Simei de 2026, até 31/05/2027',
       data: '2027-05-31',
       detalhe: 'Declaração anual do ano de 2026, obrigatória mesmo para quem desenquadrou.',
       aplicavel: true,
@@ -429,7 +429,7 @@ export function alertasVirada(estado: Estado): Alerta[] {
   if (r.mesEstouro > 0) {
     alertas.push({
       nivel: 'atencao',
-      texto: `O acumulado passou do teto em ${MESES[r.mesEstouro - 1]} de 2026 — guarde as notas desse mês em diante para o acerto.`,
+      texto: `O acumulado passou do teto em ${MESES[r.mesEstouro - 1]} de 2026, guarde as notas desse mês em diante para o acerto.`,
     });
   }
   if (r.meses < 12) {
@@ -518,11 +518,11 @@ export function relatorioTexto(estado: Estado): string {
     'sem-volta': 'sem volta ao Simei em 2027 (acima de R$ 110 mil no ano cheio)',
   }[r.faixa];
   const linhas = [
-    `MEI Virada 2027 — ${estado.negocio || 'meu MEI'}`,
+    `MEI Virada 2027, ${estado.negocio || 'meu MEI'}`,
     `Receita de 2026: ${formatarBRL(r.receitaTotalCentavos)} (${r.meses} meses de atividade; teto proporcional ${formatarBRL(r.tetoProporcionalCentavos)})`,
     `Faixa da Resolução CGSN 198/2026: ${faixaNome}`,
     `Excesso: ${formatarBRL(r.excessoCentavos)} (${formatarBps(r.excessoBps)} do teto)`,
-    `Acerto estimado de 2026: ${formatarBRL(r.acertoEstimadoCentavos)} — ${r.acertoExplicacao}`,
+    `Acerto estimado de 2026: ${formatarBRL(r.acertoEstimadoCentavos)}, ${r.acertoExplicacao}`,
     `Destino em 2027: ${r.destino2027}`,
     `DAS mensal estimado de 2027: ${formatarBRL(das.mensalCentavos)} (INSS ${formatarBRL(das.inssCentavos)} + ICMS ${formatarBRL(das.icmsCentavos)} + ISS ${formatarBRL(das.issCentavos)}; piso de ${formatarBRL(estado.parametros.piso2027Centavos)})`,
   ];
@@ -533,7 +533,7 @@ export function relatorioTexto(estado: Estado): string {
   }
   linhas.push('Calendário:');
   for (const marco of calendarioVirada(estado)) {
-    linhas.push(`- ${formatarData(marco.data)} — ${marco.titulo}: ${marco.detalhe}`);
+    linhas.push(`- ${formatarData(marco.data)}, ${marco.titulo}: ${marco.detalhe}`);
   }
   linhas.push(`Fonte registrada: ${estado.parametros.fonte} (conferida em ${formatarData(estado.parametros.fonteConferidaEm)})`);
   linhas.push('Simulação educativa e local. Confirme com o seu contador antes de agir.');

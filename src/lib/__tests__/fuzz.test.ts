@@ -103,7 +103,7 @@ describe('fuzz (seed fixa)', () => {
         expect(formatada).toMatch(/^\d{2}\/\d{2}\/\d{4}$/);
         expect(semana.length).toBeGreaterThan(0);
       } else {
-        expect(formatada).toBe('—');
+        expect(formatada).toBe('-');
         expect(semana).toBe('');
       }
       const lixo = textoAleatorio(r, '0123456789-/abc', 20);
