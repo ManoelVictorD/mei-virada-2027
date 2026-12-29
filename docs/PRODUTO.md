@@ -116,3 +116,32 @@ Objetivo: viradas de 2027 classificadas na faixa certa da Resolução CGSN 198/2
 | contador do MEI | confere acerto e calendário com conta aberta | relatório em texto exportável | o relatório sustenta a conversa sem refazer a conta |
 | mantenedor | atualiza parâmetro com fonte quando sair decreto | parâmetros editáveis registrados | a atualização é ajuste curto e testado |
 | MEI que vai contratar | simula o segundo empregado antes de decidir | custo total aberto na simulação | a conta fecha com salário e encargos nomeados |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 29/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: aviso dos prazos da própria faixa da virada, nova opção pelo Simei até 29/01/2027 para a faixa intermediária, DAS de janeiro a junho de 2027 em dia e DASN-Simei de 2026 até 31/05/2027. Ponto de entrada real no calendário da virada da demonstração, logo abaixo da faixa classificada e da estimativa do acerto de 2026, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: quem descobriu a faixa em dezembro quer ser avisado de cada prazo que a faixa impõe, porque sem o pedido até 29/01/2027 a faixa intermediária não volta ao Simei.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada e encerrada antes de 29/01/2027, os pedidos de aviso superarem os cliques sem pedido e houver pedidos da faixa intermediária; expostos, cliques e pedidos anotados antes de decidir, sem a receita digitada sair da máquina.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 29/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: acompanhamento da virada do MEI com checklist por faixa da Resolução CGSN 198/2026, acerto de 2026 estimado com a conta aberta e calendário de prazos conferido. Unidade de cobrança declarada: reais por virada acompanhada, por CNPJ. Perfil e tamanho da amostra: MEI que faturou perto ou acima do teto de 2026 e contador com carteira de MEIs na mesma situação; amostra alvo declarada como estimativa de coleta: 30 respondentes desse perfil, sem amostra coletada até 29/12/2026. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor por virada você duvidaria que a faixa, o acerto e os prazos foram classificados pela regra certa?
+2. Barato: a partir de que valor o acompanhamento pareceria barato diante de errar a faixa e pagar o acerto retroativo do ano inteiro?
+3. Caro: a partir de que valor ele começaria a parecer caro, mas ainda cogitável antes de fechar o prazo de 29/01/2027?
+4. Caro demais para considerar: acima de que valor você nem cogitaria pagar e deixaria a virada para a planilha solta e a memória do contador?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
