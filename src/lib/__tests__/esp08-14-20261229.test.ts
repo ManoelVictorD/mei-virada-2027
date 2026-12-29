@@ -20,8 +20,8 @@ describe('recursos experimentais desligados e ponte minima', () => {
       expect(preload).toContain(nome);
     }
     expect(preload).not.toMatch(/exposeInMainWorld\([^,]+,\s*ipcRenderer\)/);
-    expect(preload).not.toContain('send:');
-    expect(preload).not.toContain('on:');
+    expect(preload).not.toMatch(/\bsend\s*:/);
+    expect(preload).not.toMatch(/\bon\s*:/);
     expect(preload.match(/ipcRenderer\.invoke/g)).toHaveLength(3);
   });
 });
