@@ -39,3 +39,15 @@ matriz de testes em [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
 ## Versões suportadas
 
 A versão mais recente publicada (branch `main`) recebe correções.
+
+## Integridade do instalador (29/12/2026, SSDF PS.2)
+
+A release publica instaladores dos três sistemas com `SHA256SUMS` assinado
+com cosign keyless e SBOM por sistema com atestação de proveniência. Antes
+de instalar, confira o hash do instalador contra o `SHA256SUMS` da release
+e a assinatura dele com cosign, conforme o passo a passo em
+`docs/DESKTOP.md`; o atualizador confere o sha512 publicado em
+`latest*.yml` servido por HTTPS. Hash que não confere significa instalador
+fora do processo: não execute. Revisão periódica do processo de assinatura
+na rotação de especialistas, registrada porque não há certificado pago de
+assinatura de código e a integridade descansa nessas verificações.

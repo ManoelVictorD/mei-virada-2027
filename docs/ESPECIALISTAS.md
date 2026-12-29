@@ -101,3 +101,28 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `cb0e4c13905a4d4aac7
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `e7f26f90630ca61715deb7b2b9a78a73a6926b9e` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Desktop da virada, passada ESP-08 a ESP-14 de 29/12/2026
+
+Base relida no remoto: `64f89c0c7df78730434ee6cc334594fa7d1706dc`. Único
+Electron real desta lista, e foi nele que a passada mexeu em código: a
+janela única do aplicativo agora declara `experimentalFeatures: false` e
+`enableBlinkFeatures` vazio nas preferências web, fechando a porta para
+recurso experimental e Blink extra que ninguém pediu. A ponte de preload
+já era mínima e ficou provada assim: três funções nomeadas, carregar
+estado, salvar estado e informação do aplicativo, cada uma com canal fixo,
+sem envio genérico de canal livre e sem expor o `ipcRenderer` inteiro ao
+renderer, travado em `src/lib/__tests__/esp08-14-20261229.test.ts`.
+
+ESP-08 PASSA pelo parágrafo acima. ESP-09 N/A: sem firmware ou dispositivo,
+apesar do aplicativo local, porque não há aparelho com energia e rede
+próprias nem senha de fábrica. ESP-10 N/A com decisão em `docs/SLO.md`:
+aplicativo no aparelho e demonstração estática, sem demanda variável nossa
+e sem Kubernetes. ESP-11 N/A: sem limite de uso único disputável e sem
+servidor HTTP para poluir parâmetro; a instância única já impede duas
+janelas disputando o estado. ESP-12 PASSA pela integridade do instalador
+com hash assinado e passo de verificação em `SECURITY.md`; objeto de
+usuário compartilhado não existe, o estado é de um dono só no aparelho.
+ESP-13 PASSA com receita só local e impacto fundamentado em `PRIVACY.md`.
+ESP-14 PASSA com caso de uso da faixa, fronteira exata do retorno
+automático e valor digitado errado sem virar receita inventada.

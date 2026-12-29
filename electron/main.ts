@@ -92,6 +92,10 @@ function criarJanela(): void {
       preload: join(__dirname, 'preload.js'),
       contextIsolation: true, nodeIntegration: false, sandbox: true,
       webSecurity: true, allowRunningInsecureContent: false,
+      // ESP-08 de 29/12/2026: nenhum recurso experimental nem Blink
+      // extra entra na janela; excecao futura so nomeada, com motivo,
+      // teste e remocao quando o recurso estabilizar.
+      experimentalFeatures: false, enableBlinkFeatures: '',
     },
   });
   // A janela criada é a principal: só o webContents dela chama IPC.
