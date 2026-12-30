@@ -155,7 +155,7 @@ app.whenReady().then(() => {
       if (bruto.length > LIMITE_ESTADO_BYTES) return null;
       const parsed = estadoSchema.safeParse(JSON.parse(bruto));
       return parsed.success ? parsed.data : null;
-    } catch { return null; }
+    } catch { return null; } // estado salvo ilegível volta ao exemplo rotulado, sem inventar receita
     },
   ));
 

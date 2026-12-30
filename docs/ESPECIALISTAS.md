@@ -126,3 +126,9 @@ usuário compartilhado não existe, o estado é de um dono só no aparelho.
 ESP-13 PASSA com receita só local e impacto fundamentado em `PRIVACY.md`.
 ESP-14 PASSA com caso de uso da faixa, fronteira exata do retorno
 automático e valor digitado errado sem virar receita inventada.
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+Matriz desta passada: ESP-15 N/A, ESP-16 PASSA, ESP-17 PASSA, ESP-18 PASSA, ESP-19 PASSA, ESP-20 PASSA, ESP-21 N/A.
+
+A virada classifica em qual faixa o MEI cai quando o teto sobe em 2027; faixa errada custa retorno ao Simei perdido ou opção nova feita fora do prazo. ESP-16 já passava e foi conferido: página única com título descritivo que nomeia a Resolução CGSN 198/2026, e as cinco seções são etapas da mesma tela, não vistas separadas. ESP-15 é N/A nomeado com busca executada por `img`, `picture`, fundo raster e `new Image`: nenhuma imagem de conteúdo na interface; PNG existente é ícone do aplicativo e baseline visual de teste. ESP-17 justificou no lugar cada descarte: estado salvo ilegível voltando ao exemplo rotulado no processo principal e na tela, gravação local opcional que não sustenta a classificação, caminho mal codificado que não vira arquivo servido e texto que não é JSON válido que não vira estado aceito; o arquivo ilegível do `check-links.py` também foi declarado, e as capturas que já traziam motivo próprio foram mantidas. ESP-18 criou o `.env.example` das ferramentas, navegador da QA e `CI`, e fechou o `.gitignore` para `.env` e variantes com exceção do exemplo. ESP-19 já estava conforme e foi relido: só `pull_request`, `fail-on-severity: high`, action por SHA completo. ESP-21 é N/A nomeado após busca: sem treino, inferência ou modelo; a faixa sai de regra determinística sobre receita informada.

@@ -50,7 +50,7 @@ export function resolverArquivoEstatico(
   try {
     decodificado = decodeURIComponent(caminhoPedido);
   } catch {
-    return null;
+    return null; // caminho mal codificado não vira arquivo servido
   }
   if (decodificado.includes('\0') || decodificado.includes('\\')) return null;
   const extensao = extname(decodificado).toLowerCase();

@@ -52,6 +52,6 @@ export function importarJSON(texto: string) {
     const parsed = estadoSchema.safeParse(JSON.parse(texto));
     return parsed.success ? parsed.data : null;
   } catch {
-    return null;
+    return null; // texto que não e JSON valido não vira estado aceito
   }
 }

@@ -23,3 +23,8 @@ npm-debug.log*
 
 # Elevação onda 8 (artefatos gerados)
 .stryker-tmp/
+
+# Ambiente local nunca vai para o repositorio; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example

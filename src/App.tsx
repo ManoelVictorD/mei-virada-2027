@@ -75,7 +75,7 @@ export default function App() {
         const parsed = estadoSchema.safeParse(bruto);
         if (parsed.success) setEstado(parsed.data);
       })
-      .catch(() => undefined);
+      .catch(() => undefined); // leitura do estado salvo falhou: a tela segue com o exemplo rotulado
   }, []);
 
   useEffect(() => {
@@ -88,7 +88,7 @@ export default function App() {
     } catch {
       // armazenamento cheio/indisponível: o app segue em memória
     }
-    void window.meiVirada2027?.salvarEstado(estado).catch(() => undefined);
+    void window.meiVirada2027?.salvarEstado(estado).catch(() => undefined); // gravação local opcional: a classificação da faixa não depende dela
   }, [estado]);
 
   const resumo = useMemo(() => resumoVirada(estado), [estado]);
