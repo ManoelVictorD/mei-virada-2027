@@ -119,7 +119,7 @@
   "main": "dist-electron/electron/main.js",
   "name": "mei-virada-2027",
   "overrides": {
-    "glob": "^14.0.6",
+    "glob": "^15.0.14",
     "minimatch": "^11.0.31",
     "qs": "^6.16.1",
     "tar": "^8.2.3",
