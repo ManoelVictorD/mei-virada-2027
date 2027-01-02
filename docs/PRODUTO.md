@@ -145,3 +145,45 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta, MoSCoW, RICE, OKR e mapeamento de histórias (passada de 02/01/2027)
+
+### Análise conjunta de escolha
+
+Desenho de análise conjunta (conjoint analysis) deste produto, com atributos e níveis para a escolha do MEI perto do teto e do contador com carteira: classificação entregue (faixa da Resolução CGSN 198/2026, faixa e acerto de 2026 estimado com a conta aberta, faixa, acerto, DAS de 2027 simulado e calendário de prazos), acompanhamento (só simulação local, simulação com lembrete da nova opção até 29/01/2027, acompanhamento da virada inteira por CNPJ), premissas (fixas da resolução, editáveis com piso projetado e alíquotas declarados), preço por virada acompanhada e por CNPJ (três faixas em reais). Cada tarefa mostra três pacotes de virada e a opção de esperar o desenquadramento chegar pelo correio, que é o comportamento de quem não simulou. A escolha separa o valor da classificação do valor do calendário com lembrete, e onde o preço por CNPJ faz o contador voltar para a planilha. Desenho sem respondente coletado, registrado antes da janela de janeiro fechar. Fonte do método: Green e Srinivasan, Conjoint Analysis in Consumer Research. Nenhum número de preferência é afirmado antes da coleta: atributo, nível e tarefa ficam declarados para a utilidade parcial nascer da escolha, e não de opinião sobre item solto.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fixo que manda nesta priorização: janela da nova opção até 29/01/2027 para quem faturou até R$ 110 mil, com retorno automático até R$ 97.200 e sem volta acima disso, pela Resolução CGSN 198/2026. Fonte do método: Clegg e Barker, MoSCoW prioritisation do método DSDM. Com data que não anda, a pergunta deixa de ser o que é bom e passa a ser o que precisa existir quando o prazo chegar.
+
+Must have, sem o que o prazo chega e o produto falha: classificação da faixa com a conta aberta, acerto de 2026 estimado, DAS de 2027 simulado e calendário de prazos, tudo local e grátis em pt-BR.
+Should have, importante e esperado, mas o prazo não quebra sem ele: parâmetros editáveis da simulação com premissa declarada, para o contador testar piso e alíquota sem refazer a conta na mão.
+Could have, entra se sobrar fôlego depois do Must e do Should provados: lembrete da janela de 29/01/2027 no aparelho e resumo da virada para guardar com os documentos do CNPJ.
+Won't have neste ciclo, fora por decisão registrada e não por esquecimento: protocolo da nova opção no portal, dado do CNPJ enviado para fora e promessa de retorno ao MEI, porque simular a virada não é protocolar nada.
+
+### Pontuação RICE
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| calendário da virada com lembrete da janela de 29/01/2027 | 700 | 3 | 90% | 1 | 1890 | janela perdida por esquecimento fecha a volta que a resolução abriu |
+| resumo da virada exportável para o contador | 550 | 1 | 90% | 1 | 495 | contador com carteira decide mais rápido com o resumo na mão |
+| acerto de 2026 com a conta aberta mês a mês | 600 | 2 | 80% | 2 | 480 | acerto sem memória vira número que ninguém consegue conferir depois |
+| simulação de faturamento de 2027 estourando a faixa nova | 500 | 2 | 70% | 2 | 350 | quem quase estourou em 2026 precisa ver 2027 antes de vender |
+| comparação entre ficar no MEI e migrar para ME no mesmo ano | 400 | 2 | 50% | 3 | 133,3 | comparar regimes exige premissa tributária que a simulação local não fecha sozinha |
+
+Ordenação resultante: 1º calendário da virada com lembrete da janela de 29/01/2027 (1890); 2º resumo da virada exportável para o contador (495); 3º acerto de 2026 com a conta aberta mês a mês (480); 4º simulação de faturamento de 2027 estourando a faixa nova (350); 5º comparação entre ficar no MEI e migrar para ME no mesmo ano (133,3). Limiar de corte deste ciclo: RICE de pelo menos 415; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+### OKR do ciclo
+
+Objetivo: MEI que faturou perto ou acima do teto sabendo em que faixa caiu, quanto acerta de 2026 e até quando pode optar de novo, sem entregar o CNPJ a ninguém.
+Resultados-chave: (1) linha de base hoje, classificação, acerto, DAS simulado e calendário entregues, sem lembrete da janela de 29/01/2027; meta, lembrete no aparelho entregue antes da janela fechar, provado por teste de data. (2) linha de base hoje, nenhuma contagem publicada de casos de faixa conferidos; meta, contagem publicada cobrindo retorno automático, nova opção e sem volta, 100% com a resolução citada. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as três primeiras da ordenação entregues com CI verde e simulação continuando 100% local.
+Sem coleta de CNPJ hoje, nenhum KR fala em MEI que voltou ou acerto pago: mede-se faixa provada e janela lembrada. Fonte do método: Doerr, Measure What Matters, sobre objetivos e resultados-chave.
+
+### Mapeamento de histórias do usuário
+
+Mapa de histórias (story mapping) deste produto, lido da esquerda para a direita na ordem em que a pessoa vive a tarefa. Espinha dorsal, as atividades em sequência: somar o faturamento de 2026 e desconfiar do teto, classificar a faixa da resolução, estimar o acerto com a conta aberta, simular o DAS de 2027 e guardar o calendário com a janela da nova opção. Fonte do método: Patton, User Story Mapping.
+
+Esqueleto andante, a primeira fatia horizontal que atravessa a espinha inteira e já entrega valor de ponta a ponta: classificação da faixa com acerto estimado e calendário, porque é o menor caminho que já responde se há volta e até quando.
+Fatias seguintes, em ordem de liberação e sempre cortando a espinha inteira em vez de aprofundar um ponto só: a fatia seguinte abre as premissas editáveis e o resumo para o contador; depois entra a simulação de 2027 estourando a faixa nova, que só importa para quem já sabe onde caiu. História nova entra no mapa na atividade certa antes de entrar na fila, para nenhuma funcionalidade nascer fora da jornada de quem usa.
